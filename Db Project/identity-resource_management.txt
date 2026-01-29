@@ -1,0 +1,13 @@
+-- REQUIREMENT: Create a Profile to manage computational resources.
+-- Limits idle time to 15 minutes and failed logins to 3.
+CREATE PROFILE prof_staff LIMIT
+    SESSIONS_PER_USER 1
+    IDLE_TIME 15
+    FAILED_LOGIN_ATTEMPTS 3;
+
+-- REQUIREMENT: Create Database Users mapping to real-world identities.
+-- User for the Doctor role
+CREATE USER doc_smith IDENTIFIED BY "DocPass123" PROFILE prof_staff;
+
+-- User for the HR role
+CREATE USER hr_jones IDENTIFIED BY "HrPass123" PROFILE prof_staff;

@@ -1,0 +1,49 @@
+-- 1. Create Department Table
+CREATE TABLE DEPARTMENTS (
+    DeptID NUMBER PRIMARY KEY,
+    DeptName VARCHAR2(50),
+    Location VARCHAR2(50)
+);
+
+-- 2. Create Staff Table
+CREATE TABLE STAFF (
+    StaffID NUMBER PRIMARY KEY,
+    Name VARCHAR2(100),
+    JobRole VARCHAR2(50), 
+    Salary NUMBER(10, 2),
+    DeptID NUMBER REFERENCES DEPARTMENTS(DeptID),
+    DB_User VARCHAR2(30) 
+);
+
+-- 3. Create Patients Table
+CREATE TABLE PATIENTS (
+    PatientID NUMBER PRIMARY KEY,
+    Name VARCHAR2(100),
+    DOB DATE,
+    SSN VARCHAR2(20), 
+    Address VARCHAR2(200)
+);
+
+-- 4. Create Medical Records Table
+CREATE TABLE MEDICAL_RECORDS (
+    RecordID NUMBER PRIMARY KEY,
+    PatientID NUMBER REFERENCES PATIENTS(PatientID),
+    DoctorID NUMBER REFERENCES STAFF(StaffID),
+    Diagnosis VARCHAR2(2000), 
+    Treatment VARCHAR2(2000)
+);
+
+-- 5. Insert Dummy Data
+INSERT INTO DEPARTMENTS VALUES (10, 'Cardiology', 'Building A');
+INSERT INTO DEPARTMENTS VALUES (30, 'HR', 'Admin Building');
+
+INSERT INTO STAFF VALUES (101, 'Dr. Alice Smith', 'Doctor', 150000, 10, 'DOC_SMITH');
+INSERT INTO STAFF VALUES (201, 'David Jones', 'HR Manager', 90000, 30, 'HR_JONES');
+
+INSERT INTO PATIENTS VALUES (1, 'John Doe', SYSDATE, '123-45-6789', '123 Main St');
+INSERT INTO PATIENTS VALUES (999, 'VIP Celebrity', SYSDATE, '555-00-5555', 'Hollywood Blvd');
+
+INSERT INTO MEDICAL_RECORDS VALUES (1001, 1, 101, 'Hypertension', 'Lisinopril');
+INSERT INTO MEDICAL_RECORDS VALUES (1003, 999, 101, 'Anxiety', 'Therapy');
+
+COMMIT;

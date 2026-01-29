@@ -1,0 +1,22 @@
+-- REQUIREMENT: Create Roles to simplify privilege management.
+CREATE ROLE role_doctor;
+CREATE ROLE role_hr;
+
+-- REQUIREMENT: Grant System and Object Privileges to Roles.
+-- Doctor Role Permissions
+GRANT CREATE SESSION TO role_doctor;
+GRANT SELECT, UPDATE ON MEDICAL_RECORDS TO role_doctor;
+GRANT SELECT ON PATIENTS TO role_doctor;
+
+-- HR Role Permissions
+GRANT CREATE SESSION TO role_hr;
+GRANT SELECT, UPDATE (Salary) ON STAFF TO role_hr;
+GRANT SELECT ON DEPARTMENTS TO role_hr;
+GRANT SELECT ON PATIENTS TO role_hr; 
+
+-- REQUIREMENT: Assign Roles to Users.
+GRANT role_doctor TO doc_smith;
+ALTER USER doc_smith DEFAULT ROLE role_doctor;
+
+GRANT role_hr TO hr_jones;
+ALTER USER hr_jones DEFAULT ROLE role_hr;

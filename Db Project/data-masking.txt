@@ -1,0 +1,15 @@
+-- REQUIREMENT: Mask SSN data for all users except HR.
+-- Using Regular Expressions to mask the first 5 digits (***-**-1234).
+BEGIN
+  DBMS_REDACT.ADD_POLICY(
+    object_schema         => 'SECUREMED',
+    object_name           => 'PATIENTS',
+    column_name           => 'SSN',
+    policy_name           => 'mask_ssn_general',
+    function_type         => DBMS_REDACT.REGEXP,
+    regexp_pattern        => '(\d{3}-\d{2}-)(\d{4})',
+    regexp_replace_string => '***-**-\2',
+    expression            => 'SYS_CONTEXT(''USERENV'',''SESSION_USER'') != ''HR_JONES'''
+  );
+END;
+/
